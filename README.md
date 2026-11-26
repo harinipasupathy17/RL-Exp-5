@@ -147,23 +147,28 @@ $$
 #### Monte Carlo Control
 
 
+
 ```python
 import gymnasium as gym
 import numpy as np
 import matplotlib.pyplot as plt
 
+
 # -------------------------------------------------
 # Create Environment
 # -------------------------------------------------
+
 env = gym.make("FrozenLake-v1", is_slippery=False)
 
 n_states = env.observation_space.n
 n_actions = env.action_space.n
 
+
 # -------------------------------------------------
 # Hyperparameters
 # -------------------------------------------------
-num_episodes = 20000
+
+num_episodes = 70000
 gamma = 0.99
 alpha = 0.1
 
@@ -176,12 +181,17 @@ max_steps_per_episode = 100
 # -------------------------------------------------
 # Initialize Q-table
 # -------------------------------------------------
+
 Q = np.zeros((n_states, n_actions))
 episode_rewards = []
+
 
 # -------------------------------------------------
 # Epsilon-Greedy Action Selection
 # -------------------------------------------------
+
+# Write your code here
+
 def epsilon_greedy_action(state, epsilon):
     """
     Select an action using epsilon-greedy strategy.
@@ -192,14 +202,14 @@ def epsilon_greedy_action(state, epsilon):
     else:
         return np.argmax(Q[state])
 
-
 # -------------------------------------------------
 # Generate One Complete Episode
 # -------------------------------------------------
+
 def generate_episode(epsilon):
     """
-    Generates one complete episode using
-    the current epsilon-greedy policy.
+    Generates one episode using the current epsilon-greedy policy.
+    Returns a list of (state, action, reward).
     """
 
     episode = []
@@ -207,7 +217,6 @@ def generate_episode(epsilon):
     state, info = env.reset()
 
     for _ in range(max_steps_per_episode):
-
         action = epsilon_greedy_action(state, epsilon)
 
         next_state, reward, terminated, truncated, info = env.step(action)
@@ -225,6 +234,8 @@ def generate_episode(epsilon):
 # -------------------------------------------------
 # Monte Carlo Control
 # -------------------------------------------------
+
+# Write your code here
 epsilon = epsilon_start
 
 for ep in range(num_episodes):
@@ -257,20 +268,19 @@ for ep in range(num_episodes):
         epsilon * epsilon_decay
     )
 
+# -------------------------------------------------
+# Extract Greedy Policy
+# -------------------------------------------------
 
-# -------------------------------------------------
-# Extract Greedy Policy & State Values
-# -------------------------------------------------
 optimal_policy = np.argmax(Q, axis=1)
-
 state_values = np.max(Q, axis=1)
 
 
 # -------------------------------------------------
 # Display Results
 # -------------------------------------------------
-def print_policy(policy):
 
+def print_policy(policy):
     action_symbols = {
         0: "L",
         1: "D",
@@ -281,16 +291,13 @@ def print_policy(policy):
     policy_grid = np.array(
         [action_symbols[action] for action in policy]
     ).reshape(4, 4)
-
-    print("Name: Harini P")
-    print("Register Number: 212224230082")
-
+    print("Name: Harini P        ")
+    print("Register Number: 212224230082  ")
     print("\nLearned Policy:")
     print(policy_grid)
 
 
 def print_value_function(values):
-
     print("\nEstimated State-Value Function:")
     print(np.round(values.reshape(4, 4), 3))
 
@@ -299,64 +306,49 @@ print("\nFinal Q-table:")
 print(np.round(Q, 3))
 
 print_value_function(state_values)
-
 print_policy(optimal_policy)
 
-
-success_rate = np.mean(
-    episode_rewards[-1000:]
-)
-
-print(
-    "\nAverage reward over last 1000 episodes:",
-    success_rate
-)
+success_rate = np.mean(episode_rewards[-1000:])
+print("\nAverage reward over last 1000 episodes:", success_rate)
 
 
 # -------------------------------------------------
 # Plot Learning Curve
 # -------------------------------------------------
-window = 500
 
+window = 500
 moving_average = np.convolve(
     episode_rewards,
     np.ones(window) / window,
     mode="valid"
 )
-print("Name : Harini P")
-print("Register Number : 212224230082")
+print("Name: Harini P")
+print("Reg No: 212224230082")
 plt.figure(figsize=(8, 5))
-
 plt.plot(moving_average)
-
 plt.xlabel("Episode")
 plt.ylabel("Average Reward")
-
-plt.title(
-    "Monte Carlo Control Learning Curve"
-)
-
+plt.title("Monte Carlo Control Learning Curve")
 plt.grid(True)
-
 plt.show()
 
 env.close()
-
-
 
 ```
 
 ---
 
+---
+
 ## Output
 
-### Output for `num_episodes = 20000`
+## Output for variable epsilon 
 
 <img width="647" height="525" alt="image" src="https://github.com/user-attachments/assets/929ab6bc-23fc-4bef-bc02-e7c16dad283e" />
 
 <img width="745" height="441" alt="image" src="https://github.com/user-attachments/assets/a8320e37-cc04-4c65-b95e-be557fb28d1c" />
 
-### Output for `num_episodes = 50000`
+## Output for Fixed Epsilon
 
 <img width="580" height="522" alt="image" src="https://github.com/user-attachments/assets/6bc9cb32-58a9-4b7b-a323-5ee272ec1439" />
 
